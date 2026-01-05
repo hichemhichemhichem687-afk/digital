@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - Digital Market</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function updateTotal() {
+            let ppt = parseInt(document.getElementById('qty1').value) || 0;
+            let logo = parseInt(document.getElementById('qty2').value) || 0;
+            let icons = parseInt(document.getElementById('qty3').value) || 0;
+            let web = parseInt(document.getElementById('qty4').value) || 0;
+            
+            let total = (ppt * 49) + (logo * 29) + (icons * 19) + (web * 79);
+            document.getElementById('total').textContent = total + ' €';
+            
+            document.getElementById('sub1').textContent = (ppt * 49) + ' €';
+            document.getElementById('sub2').textContent = (logo * 29) + ' €';
+            document.getElementById('sub3').textContent = (icons * 19) + ' €';
+            document.getElementById('sub4').textContent = (web * 79) + ' €';
+        }
+        
+        function submitOrder() {
+            let email = document.getElementById('email').value;
+            if (email) {
+                alert('Commande confirmée. Liens envoyés à ' + email);
+                document.getElementById('orderForm').reset();
+                resetCart();
+                return false;
+            }
+            alert('Veuillez remplir votre email.');
+            return false;
+        }
+        
+        function resetCart() {
+            document.getElementById('qty1').value = 0;
+            document.getElementById('qty2').value = 0;
+            document.getElementById('qty3').value = 0;
+            document.getElementById('qty4').value = 0;
+            updateTotal();
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTotal();
+        });
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo" class="logo-image">
+            <div class="logo-text">
+                <h1>DIGITAL <span class="highlight">MARKET</span></h1>
+                <p class="slogan">Produits numériques premium</p>
+            </div>
+        </div>
+        
+        <nav class="navigation">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="produits.html">Produits</a></li>
+                <li><a href="panier.html" class="active">Panier</a></li>
+                <li><a href="compte.html">Compte</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Votre panier</h2>
+        <p>Finalisez votre achat</p>
+
+        <form id="orderForm" onsubmit="return submitOrder()">
+            <fieldset>
+                <legend>Produits sélectionnés</legend>
+                
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Prix</th>
+                            <th>Quantité</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Template Présentation</td>
+                            <td>49 €</td>
+                            <td>
+                                <input type="number" id="qty1" min="0" value="0" onchange="updateTotal()">
+                            </td>
+                            <td id="sub1">0 €</td>
+                        </tr>
+                        <tr>
+                            <td>Kit Logo</td>
+                            <td>29 €</td>
+                            <td>
+                                <input type="number" id="qty2" min="0" value="0" onchange="updateTotal()">
+                            </td>
+                            <td id="sub2">0 €</td>
+                        </tr>
+                        <tr>
+                            <td>Pack Icônes</td>
+                            <td>19 €</td>
+                            <td>
+                                <input type="number" id="qty3" min="0" value="0" onchange="updateTotal()">
+                            </td>
+                            <td id="sub3">0 €</td>
+                        </tr>
+                        <tr>
+                            <td>Template Site</td>
+                            <td>79 €</td>
+                            <td>
+                                <input type="number" id="qty4" min="0" value="0" onchange="updateTotal()">
+                            </td>
+                            <td id="sub4">0 €</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Total :</td>
+                            <td id="total">0 €</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </fieldset>
+
+            <fieldset>
+                <legend>Informations</legend>
+                
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="email" required placeholder="votre@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Entreprise</label>
+                    <input type="text" id="company" placeholder="Entreprise">
+                </div>
+                
+                <div class="form-group">
+                    <label>Licence *</label>
+                    <select id="license" required>
+                        <option value="standard">Standard</option>
+                        <option value="commercial">Commerciale</option>
+                        <option value="extended">Étendue</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Paiement</legend>
+                
+                <div class="form-group">
+                    <label>Mode de paiement *</label><br>
+                    <input type="radio" id="card" name="payment" value="card" checked>
+                    <label for="card">Carte</label><br>
+                    
+                    <input type="radio" id="paypal" name="payment" value="paypal">
+                    <label for="paypal">PayPal</label><br>
+                    
+                    <input type="radio" id="transfer" name="payment" value="transfer">
+                    <label for="transfer">Virement</label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="terms">
+                        <input type="checkbox" id="terms" required>
+                        J'accepte les conditions *
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="form-actions">
+                <input type="reset" value="Vider" class="btn-secondary" onclick="resetCart()">
+                <input type="submit" value="Payer" class="btn">
+            </div>
+        </form>
+
+        <section class="order-info">
+            <h3>Processus d'achat</h3>
+            <ol>
+                <li>Sélection des produits</li>
+                <li>Paiement sécurisé</li>
+                <li>Téléchargement immédiat</li>
+                <li>Utilisation des produits</li>
+                <li>Support disponible</li>
+            </ol>
+            
+            <div class="contact-details">
+                <h4>Contact</h4>
+                <p>Email : support@digitalmarket.com</p>
+                <p>Téléphone : 01 23 45 67 89</p>
+                <p>Support : Lundi-Vendredi 9h-18h</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h4>Digital Market</h4>
+                <p>Ressources digitales</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <p><a href="index.html">Accueil</a> | <a href="produits.html">Produits</a> | <a href="panier.html">Panier</a></p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2024 Digital Market</p>
+        </div>
+    </footer>
+</body>
+</html>
